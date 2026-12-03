@@ -22,17 +22,11 @@
       const source=window.MOC_CANNON_MODEL;
       const material=new T.MeshPhysicalMaterial({map:texture(source.textures.diffuse,true),normalMap:texture(source.textures.normal),normalScale:new T.Vector2(.45,.45),metalnessMap:texture(source.textures.metal),metalness:.8,roughness:.28,clearcoat:.6,clearcoatRoughness:.16,envMapIntensity:1.35});
       const cannon=new T.Group();for(const part of source.meshes){const mesh=new T.Mesh(geometry(part),material);mesh.rotation.x=-Math.PI/2;cannon.add(mesh)}
-      place(cannon,.15,-.35,.8,.82,.13,0);
-      place(make('normie'),-1.6,.65,-1.3,.44,-.07,-.6);
-      place(make('normie'),1.8,.1,-1.8,.34,.06,.65);
+      place(cannon,0,-.15,0,.65,.13,0);
     }else if(kind==='block'){
-      place(make('blockie','#f3c920'),0,-.2,.7,1,.12,0);
-      place(make('blockie','#1ea5e8'),-1.7,.6,-1.5,.48,-.06,-.6);
-      place(make('blockie','#ed579e'),1.8,-.25,-1.6,.4,.07,.8);
+      place(make('blockie','#f3c920'),0,0,0,.75,.12,0);
     }else{
-      const hole=place(make('hole'),0,-.9,0,1.15,.06,0);
-      hole.children.forEach(mesh=>{mesh.material.color.set('#324e39');mesh.material.roughness=.21;mesh.material.metalness=.45;const edge=new T.LineSegments(new T.EdgesGeometry(mesh.geometry,40),new T.LineBasicMaterial({color:0xb6ed74}));mesh.add(edge)});
-      const taxi=place(make('taxi'),0,.6,.1,1,.11,.4);taxi.rotation.z=-.22;
+      const taxi=place(make('taxi'),0,0,0,.85,.11,.4);taxi.rotation.z=-.16;
     }
     let visible=false,frame=0,last=0,elapsed=0;
     const render=()=>renderer.render(scene,camera);
@@ -41,7 +35,7 @@
     manager.onLoad=complete;
     function resize(){const rect=host.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();render()}
     new ResizeObserver(resize).observe(host);
-    function tick(time){frame=0;if(!visible||document.hidden||!ready||failed)return;const dt=Math.min((time-(last||time))/1000,.05);last=time;if(!reduce.matches)elapsed+=dt;for(const actor of actors){actor.object.rotation.y=actor.angle+elapsed*actor.speed;actor.object.position.y=actor.y+(reduce.matches?0:Math.sin(elapsed*.8+actor.phase)*.08)}render();if(!reduce.matches)frame=requestAnimationFrame(tick)}
+    function tick(time){frame=0;if(!visible||document.hidden||!ready||failed)return;const dt=Math.min((time-(last||time))/1000,.05);last=time;if(!reduce.matches)elapsed+=dt;for(const actor of actors){actor.object.rotation.y=actor.angle+elapsed*actor.speed;actor.object.position.y=actor.y+(reduce.matches?0:Math.sin(elapsed*.8+actor.phase)*.2)}render();if(!reduce.matches)frame=requestAnimationFrame(tick)}
     function resume(){if(!frame&&visible&&!document.hidden&&ready)frame=requestAnimationFrame(tick)}
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;if(visible)resume();else{cancelAnimationFrame(frame);frame=0}},{rootMargin:'60px'}).observe(host);
     document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else resume()});reduce.addEventListener('change',()=>{cancelAnimationFrame(frame);frame=0;resume()});
