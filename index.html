@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Charles André. Creative producer and strategist with work spanning 30+ mobile games. Creative direction, AI production and user acquisition at Voodoo.">
+  <meta name="theme-color" content="#101210">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Charles André — Creative Producer · Mobile Gaming</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preload" href="assets/syne.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:Manrope;src:url('assets/manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+    @font-face{font-family:Syne;src:url('assets/syne.ttf') format('truetype');font-weight:400 800;font-display:swap}
+    :root{--ink:#101210;--paper:#f0f2ed;--muted:#a9afa7;--line:#333831;--lime:#d8ff64;--cyan:#83e5ed;--pink:#ffb5ce;--pad:56px}
+    *{box-sizing:border-box;letter-spacing:0}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Manrope,Arial,sans-serif}
+    body.locked{overflow:hidden}::selection{background:var(--lime);color:var(--ink)}
+    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button,a{-webkit-tap-highlight-color:transparent}
+    button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--cyan);outline-offset:6px}
+    h1,h2,h3,p,figure{margin:0}img,video{display:block;max-width:100%}button{border:0}button:disabled{opacity:.5;cursor:default}
+    .wrap{width:min(100%,1600px);margin:auto;padding-inline:var(--pad)}
+    .eyebrow{font-size:13px;font-weight:650;text-transform:uppercase;line-height:1.5}
+    .muted{color:var(--muted)}.accent{color:var(--lime)}.icon{width:22px;height:22px;flex-shrink:0}.icon.light{filter:invert(1)}
+    .skip{position:fixed;top:-100px;left:20px;z-index:99;padding:12px;background:var(--lime);color:var(--ink)}.skip:focus{top:12px}
+    header{height:88px;border-bottom:1px solid var(--line);background:var(--ink);position:relative;z-index:10}
+    .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .identity{display:flex;align-items:center;gap:16px}.monogram{font-family:Syne,Arial,sans-serif;font-size:30px;font-weight:800;line-height:1}
+    .identity-name{font-size:13px;line-height:1.4;border-left:1px solid #52594d;padding-left:16px}
+    nav{display:flex;align-items:center;gap:34px;font-size:14px}nav a:not(.contact-nav):hover{color:var(--lime)}
+    .contact-nav{border-bottom:1px solid var(--lime);color:var(--lime);padding:4px 0}.mobile-menu{display:none;background:none;padding:10px}
+    .hero{position:relative;isolation:isolate;height:min(750px,calc(100svh - 160px));min-height:570px;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+    .hero:before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:-2}
+    .hero-inner{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:34px;padding-bottom:42px}
+    .hero-top,.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:28px}.hero-top .eyebrow{color:#fff}
+    .hero-tag{font-size:13px;display:flex;gap:8px;align-items:center}.hero-tag:before{content:'';width:7px;height:7px;background:var(--lime)}
+    .hero-name{font:800 124px/.93 Syne,Arial,sans-serif;color:#fff;text-shadow:0 2px 40px #0003;margin-top:auto;padding-top:48px}
+    .hero-name span{display:block}.hero-name span:last-child{color:var(--lime)}
+    .hero-bottom{margin-top:30px;align-items:flex-end}.hero-role{font-size:20px;font-weight:550;line-height:1.4;max-width:490px;color:white}
+    .hero-role small{display:block;font-size:14px;font-weight:400;margin-top:8px;color:#e3e7df}
+    .reel-link{display:flex;align-items:center;gap:14px;background:none;padding:0;text-align:left;flex-shrink:0;color:white}
+    .play-circle{width:62px;height:62px;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;transition:background .2s,transform .2s;background:#10121055;backdrop-filter:blur(8px)}
+    .reel-link:hover .play-circle{background:var(--lime);transform:scale(1.06)}.reel-link:hover .icon{filter:none}
+    .reel-copy{font-size:14px;line-height:1.5}.reel-copy small{display:block;font-size:12px;color:#e1e4dc}
+    .motion-toggle{position:absolute;right:var(--pad);top:25px;border:1px solid #fff7;border-radius:50%;background:#0005;width:40px;height:40px;display:grid;place-items:center}
+    .hero-top{padding-right:60px}.motion-toggle .icon{width:17px;height:17px}
+    .selected-line{display:flex;justify-content:space-between;gap:20px;padding-block:22px;border-bottom:1px solid var(--line);font-size:13px}
+    .project-nav{display:flex;gap:24px}.project-nav a:hover{text-decoration:underline;text-underline-offset:5px}
+    .intro{padding-block:85px 65px;display:grid;grid-template-columns:1.5fr 1fr;gap:70px;align-items:end}
+    .intro h2{font:600 52px/1.07 Syne,Arial,sans-serif;max-width:700px}.intro p{font-size:17px;color:#bac0b7;max-width:460px}
+    .reach{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:100px}
+    .reach-item{padding:27px 30px 27px 0}.reach-item+.reach-item{padding-left:34px;border-left:1px solid var(--line)}
+    .reach strong{font:600 49px/1.2 Syne,Arial,sans-serif}.reach span{display:block;font-size:14px;margin-top:7px;color:var(--muted)}
+    .reach a{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.reach a:hover{color:var(--paper)}
+    .project{padding-block:74px 80px;border-top:1px solid var(--line);scroll-margin-top:24px}
+    .project-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:38px}
+    .project-head h2{font:700 72px/1.08 Syne,Arial,sans-serif;margin:12px 0 0}.project-head .eyebrow{color:var(--lime)}
+    .project-head p{max-width:370px;color:var(--muted);font-size:16px}.project-meta{display:flex;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+    .film{position:relative;display:block;padding:0;background:#20251f;width:100%;overflow:hidden;aspect-ratio:9/16;border-radius:4px;isolation:isolate}
+    .film>img,.film>video{height:100%;width:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+    .film>video{position:absolute;inset:0;opacity:0;transition:opacity .3s}.film.is-playing>video{opacity:1}.film:hover>img{transform:scale(1.025)}
+    .film-play{position:absolute;bottom:18px;right:18px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--paper);box-shadow:0 2px 16px #0003;z-index:2;transition:background .2s}
+    .film:hover .film-play{background:var(--lime)}.film-play .icon{width:18px;height:18px}.film figcaption{position:absolute;top:15px;left:15px;background:#101210c9;padding:5px 9px;font-size:12px;color:#fff}
+    .film-caption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:14px;font-size:14px}.film-caption small{font-size:12px;color:var(--muted);white-space:nowrap}
+    .project-story{display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+    .project-story h3{font-size:15px;font-weight:600;margin-bottom:10px}.project-story p{font-size:14px;color:var(--muted);line-height:1.8}
+    .project-footer{margin-top:34px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+    .text-link{display:inline-flex;align-items:center;gap:10px;color:var(--paper);border-bottom:1px solid #737a6a;padding-bottom:4px;font-size:14px}.text-link:hover{border-color:var(--lime);color:var(--lime)}.text-link .icon{width:15px;height:15px}
+    .public-campaigns{border-top:1px solid var(--line);margin-top:38px;padding-top:24px;display:flex;align-items:center;gap:32px;flex-wrap:wrap}.public-campaigns>.eyebrow{color:var(--muted)}
+    .light-band{background:var(--paper);color:var(--ink)}.light-band .project{border-color:#ccd1c6}.light-band .project-head .eyebrow{color:#4b6044}.light-band .project-head p,.light-band .project-meta,.light-band .film-caption small,.light-band .project-story p,.light-band .project-footer{color:#5d6459}.light-band .project-story{border-color:#ccd1c6}.light-band .text-link{color:var(--ink)}
+    .duo-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+    .duo-gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo-gallery>figure:nth-child(2){margin-top:68px}
+    .duo-copy h2{font:650 65px/1.1 Syne,Arial,sans-serif;margin:14px 0 24px}.duo-copy>p{font-size:18px;line-height:1.7;max-width:420px;color:#bac0b7}
+    .light-band .duo-copy>p{color:#5d6459}.duo-copy .eyebrow{color:var(--cyan)}.light-band .duo-copy .eyebrow{color:#445b36}
+    .game-stat{margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}.game-stat strong{font:650 42px/1.2 Syne,Arial,sans-serif}.game-stat span{display:block;margin:5px 0 10px;font-size:13px;color:var(--muted)}.game-stat a{font-size:12px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+    .light-band .game-stat{border-color:#ccd1c6}.light-band .game-stat span,.light-band .game-stat a{color:#5d6459}.light-band .project-footer{margin-top:40px}
+    .hole .project{border-top:0}.hole .duo-layout{grid-template-columns:1.15fr 1fr}.hole .duo-copy{padding-left:25px}.hole .eyebrow{color:var(--pink)}
+    .hole .game-stat strong{color:var(--pink)}.hole .duo-gallery>figure:nth-child(2){margin-top:70px}
+    .about{padding-block:90px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.7fr;gap:80px}
+    .about h2{font:650 43px/1.2 Syne,Arial,sans-serif;margin:14px 0 30px}.about .about-main{font-size:27px;line-height:1.5;max-width:830px}.about .about-detail{color:var(--muted);font-size:16px;max-width:690px;margin-top:24px}
+    .specialisms{display:flex;gap:12px 25px;flex-wrap:wrap;margin-top:36px;border-top:1px solid var(--line);padding-top:24px;font-size:13px;color:var(--muted)}
+    .contact{background:var(--lime);color:var(--ink);padding-block:65px 55px}.contact .eyebrow{color:#42522a}.contact h2{font:700 76px/1.03 Syne,Arial,sans-serif;margin:22px 0 36px;max-width:1060px}.contact-bottom{display:flex;justify-content:space-between;align-items:center;gap:28px}.email{font-size:22px;border-bottom:1px solid #53652b;overflow-wrap:anywhere}.contact-note{font-size:13px;max-width:260px}
+    footer{padding-block:24px}.footer-inner{display:flex;justify-content:space-between;gap:28px;color:var(--muted);font-size:12px}footer a{text-decoration:underline;text-underline-offset:3px}
+    dialog{border:1px solid var(--line);border-radius:4px;padding:0;background:var(--ink);color:var(--paper);width:min(1120px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto}
+    dialog::backdrop{background:#000e;backdrop-filter:blur(10px)}.dialog-head{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.dialog-title{font-size:15px;font-weight:500}.dialog-actions{display:flex;gap:8px}.icon-button{width:38px;height:38px;display:grid;place-items:center;background:transparent;border:1px solid #4a5143;border-radius:50%}.icon-button:hover{background:#30372b}.dialog-video{width:100%;height:min(68svh,700px);background:#080908;object-fit:contain}.dialog-credit{padding:14px 22px;color:var(--muted);font-size:12px}
+    .status-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--ink);padding:12px 20px;z-index:25;max-width:90%;font-size:14px}.status-toast:empty{display:none}
+    @media(min-width:1700px){.hero-name{font-size:150px}.hero-inner{padding-block:45px}.hero{height:760px}.gallery{gap:30px}}
+    @media(max-width:1100px){:root{--pad:32px}.hero-name{font-size:100px}.hero{min-height:580px}.intro{gap:35px}.intro h2{font-size:44px}.project-head h2{font-size:59px}.duo-layout{gap:32px}.duo-copy h2{font-size:50px}.duo-copy>p{font-size:16px}.about{gap:35px}.about .about-main{font-size:23px}.contact h2{font-size:64px}}
+    @media(max-width:760px){:root{--pad:22px}header{height:74px}.identity-name{font-size:12px}.monogram{font-size:27px}nav{gap:22px;font-size:13px}.hero{height:calc(100svh - 140px);min-height:570px;max-height:760px}.hero-name{font-size:76px}.hero-inner{padding-top:24px;padding-bottom:30px}.hero-tag{display:none}.hero-role{font-size:17px}.hero-role small{font-size:13px;max-width:260px}.hero-bottom{align-items:flex-start}.reel-copy{display:none}.play-circle{width:52px;height:52px}.hero-bg{object-position:48% center}.motion-toggle{top:17px}.selected-line{font-size:12px;padding-block:18px}.project-nav{gap:17px}.intro{grid-template-columns:1fr;gap:24px;padding-block:55px 36px}.intro h2{font-size:39px}.intro p{font-size:16px}.reach{margin-bottom:56px}.reach strong{font-size:31px}.reach-item{padding:22px 12px 22px 0}.reach-item+.reach-item{padding-left:15px}.reach span{font-size:12px;line-height:1.5}.reach a{font-size:11px}.project{padding-block:48px}.project-head{display:block;margin-bottom:28px}.project-head h2{font-size:51px}.project-head p{margin-top:22px;max-width:500px;font-size:15px}.project-meta{font-size:12px;gap:15px}.gallery{gap:12px}.film-play{width:34px;height:34px;bottom:10px;right:10px}.film-play .icon{width:15px;height:15px}.film-caption{font-size:12px;display:block;margin-top:10px}.film-caption small{display:block;margin-top:3px;font-size:11px}.project-story{gap:22px;grid-template-columns:1fr;margin-top:30px;padding-top:22px}.project-story h3{margin-bottom:5px}.project-story p{font-size:14px;max-width:580px}.public-campaigns{gap:18px}.public-campaigns>.eyebrow{width:100%}.project-footer{font-size:12px}.duo-layout,.hole .duo-layout{grid-template-columns:1fr;gap:36px}.duo-copy h2{font-size:49px}.duo-copy>p{max-width:570px;font-size:17px}.game-stat{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:3px 20px;align-items:center}.game-stat strong{grid-row:span 2;font-size:38px}.game-stat span{margin:0}.duo-gallery{gap:14px}.duo-gallery>figure:nth-child(2){margin-top:35px}.hole .duo-copy{padding-left:0;grid-row:1}.hole .duo-gallery>figure:nth-child(2){margin-top:35px}.about{padding-block:55px;grid-template-columns:1fr;gap:12px}.about h2{font-size:39px;margin-bottom:15px}.about .about-main{font-size:22px}.about .about-detail{font-size:15px}.contact{padding-block:43px}.contact h2{font-size:49px}.contact-bottom{display:block}.contact-note{margin-top:24px}.email{font-size:20px}.footer-inner{display:block}.footer-inner p+p{margin-top:10px}.dialog-head{padding:12px 14px}.dialog-video{height:65svh}.dialog-title{font-size:13px}.dialog-credit{padding:12px 14px}}
+    @media(max-width:430px){nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--ink);padding:24px;border-bottom:1px solid var(--line)}nav.open{display:flex}.mobile-menu{display:block}.hero-name{font-size:61px}.hero-top .eyebrow{font-size:11px}.hero{min-height:520px}.project-nav{gap:12px;font-size:11px}.selected-line>.eyebrow{font-size:11px}.intro h2{font-size:34px}.reach strong{font-size:27px}.reach-item+.reach-item{padding-left:10px}.reach-item{padding-right:8px}.gallery{grid-template-columns:1fr 1fr}.gallery>figure:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}.gallery>figure:last-child .film-caption{padding-inline:10px;font-size:16px}.gallery>figure:last-child .film-caption small{font-size:12px;margin-top:10px}.project-head h2{font-size:45px}.duo-copy h2{font-size:43px}.contact h2{font-size:42px}.about .about-main{font-size:20px}}
+    @media(min-width:761px) and (max-width:1000px){.hero-name{font-size:82px}}
+    @media(min-width:431px) and (max-width:760px){.hero-name{font-size:58px}}
+    @media(min-width:431px) and (max-width:600px){.hero-name{font-size:46px}}
+    @media(max-width:430px){.hero-name{font-size:42px}}
+    @media(max-width:380px){.hero-name{font-size:38px}}
+    @media(max-width:340px){.hero-name{font-size:33px}.selected-line{flex-wrap:wrap;gap:10px}.project-meta{flex-wrap:wrap}.intro h2{font-size:29px}.reach strong{font-size:23px}.contact h2{font-size:35px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.hero-bg{display:none}.hero{background:url('assets/hero.jpg') center/cover}.film>video{display:none}}
+    @media print{header,.hero-bg,.motion-toggle,.reel-link,.gallery,.duo-gallery,dialog,.public-campaigns{display:none}body,.light-band,.contact{background:white;color:black}.hero{height:auto;min-height:0;padding:40px 0}.hero:before{display:none}.hero-name,.hero-name span:last-child,.hero-role,.hero-role small{color:black}.hero-name{font-size:60px}.hero-top{color:black}.intro,.about,.duo-layout,.hole .duo-layout{display:block}.project{break-inside:avoid}.contact h2{font-size:40px}.wrap{padding-inline:24px}.muted,.project-head p,.project-story p{color:#444}}
+  </style>
+  <link rel="stylesheet" href="assets/gallery.css?v=20261203-full">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to selected work</a>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="identity" aria-label="Charles André, home"><span class="monogram">CA.</span><span class="identity-name">Charles André<br>Creative Producer</span></a>
+      <nav id="navigation" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#about">About</a><a class="contact-nav" href="contact.html">Let's talk</a></nav>
+      <button class="mobile-menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" title="Navigation"><img class="icon light" src="assets/icons/menu.svg" alt=""></button>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <video id="hero-video" class="hero-bg" poster="assets/hero.jpg" autoplay muted playsinline loop preload="metadata" aria-hidden="true"><source src="assets/hero.mp4" type="video/mp4"></video>
+      <div class="wrap hero-inner">
+        <div class="hero-top"></div>
+        <h1 class="hero-name" id="hero-title"><span>CHARLES</span><span>ANDRÉ.</span></h1>
+        <div class="hero-bottom"><p class="hero-role">Creative Producer.<br>AI &amp; Growth Strategist.</p><a class="featured-project-link" href="#mob-control">Mob Control<img src="assets/icons/chevron-right.svg" alt=""></a></div>
+      </div>
+    </section>
+    <div class="wrap selected-line"><div class="project-nav"><a href="#mob-control">Mob Control</a><a href="#block-jam">Block Jam 3D</a><a href="#hole">Hole.io</a></div></div>
+    <div class="wrap" id="work">
+      <section class="intro" aria-labelledby="intro-title"><h2 id="intro-title">Creative strategy.<br>Hands-on production.</h2><p>I set the creative direction and get hands-on with production: marketing motion design, 3D gameplay captures and AI-generated assets. At Voodoo, I connect that craft with user acquisition to help games reach more players.</p></section>
+      <section class="reach" aria-label="Estimated lifetime game downloads through November 2026, iOS and Google Play combined">
+        <div class="reach-item"><strong>360M+</strong><span>Mob Control · total downloads</span></div>
+        <div class="reach-item"><strong>18M+</strong><span>Block Jam 3D · total downloads</span></div>
+        <div class="reach-item"><strong>590M+</strong><span>Hole.io · total downloads</span></div>
+      </section>
+      <section class="project" id="mob-control" aria-labelledby="mob-title">
+        <div class="project-head"><div><h2 id="mob-title">Mob Control</h2></div></div>
+        <div class="mob-role-copy"><div class="mob-object-intro"><h3>Making the game impossible to ignore.</h3><div class="cannon-viewport" id="mob-cannon" data-game-object="mob" aria-hidden="true"><canvas></canvas><img class="cannon-fallback" src="assets/cannon-fallback.png" width="1600" height="1600" alt="" loading="lazy"></div></div><div class="mob-role-description"><p>Mob Control is a major focus of my work at Voodoo. I shape creative strategy and guide ad production, bringing motion design, high-end 3D and AI into campaigns built to attract new players.</p><p>My role connects creative ambition with user acquisition: developing ideas, directing production and using test results to decide what to push further. The films below showcase the wider team's work on the game.</p></div></div>
+        <div class="mob-metrics" aria-label="Mob Control game download performance"><div><strong>99M+</strong><span>Downloads · Jan-Nov 2026</span></div><div><strong>+36%</strong><span>Downloads · Jan-Nov 2026 vs 2025</span></div></div>
+        <section class="trailer-story" aria-labelledby="roll-film-title"><div class="trailer-heading"><h3 id="roll-film-title">Roll &amp; Roll</h3><p>A cinematic introduction to a new Mob Control season. Expressive characters, a rolling threat and a bigger look at the game's world.</p></div><video class="feature-trailer" controls playsinline preload="none" poster="assets/mob-roll-roll-trailer.jpg" aria-label="Mob Control Roll-Roll full trailer"><source src="assets/mob-roll-roll-trailer.mp4" type="video/mp4"></video></section>
+        <section class="trailer-story" aria-labelledby="giga-film-title"><div class="trailer-heading"><h3 id="giga-film-title">Giga Chicken</h3><p>A new Champion gets a full-scale reveal. This film introduces Giga Chicken through a character-led adventure, taking Mob Control beyond the battlefield.</p></div><video class="feature-trailer" controls playsinline preload="none" poster="assets/mob-giga-trailer.jpg" aria-label="Mob Control Giga Chicken full reveal trailer"><source src="assets/mob-giga-trailer.mp4" type="video/mp4"></video></section>
+        <div class="gallery">
+          <figure><button class="film" data-film="mob-spectacle" aria-label="Watch Mob Control, Crowd spectacle"><img src="assets/mob-spectacle.jpg" alt="Mob Control HD campaign with a vast red crowd, luminous blue gates and detailed green hedges" loading="lazy" width="720" height="1280"><video data-preview="assets/mob-spectacle.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">Crowd spectacle<small>HD production</small></figcaption></figure>
+          <figure><button class="film" data-film="mob-boss" aria-label="Watch Mob Control, Bigger than gameplay"><img src="assets/mob-boss.jpg" alt="A giant skeleton boss towers over the Mob Control battlefield" loading="lazy" width="720" height="1280"><video data-preview="assets/mob-boss.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">Bigger than gameplay<small>Boss encounter</small></figcaption></figure>
+          <figure><button class="film" data-film="mob-japan" aria-label="Watch Mob Control, A world worth entering"><img src="assets/mob-japan.jpg" alt="Mob Control battlefield reimagined on a wooden bridge surrounded by pink cherry blossoms" loading="lazy" width="720" height="1280"><video data-preview="assets/mob-japan.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">A world worth entering<small>Japanese environment</small></figcaption></figure>
+        </div>
+        <div class="project-story"><div><h3>The game</h3><p>A hybrid-casual title with over 100 million Android downloads. An immediately readable battle between red and blue, with multiplication at its heart.</p></div><div><h3>The creative ambition</h3><p>Turn that familiar loop into a visual event: immense crowds, expressive bosses, richer environments, and satisfying moments of transformation.</p></div><div><h3>My focus</h3><p>Creative strategy and production across Mob Control campaigns, bringing together game understanding, visual ambition, AI, and acquisition thinking.</p></div></div>
+      </section>
+    </div>
+    <div class="light-band"><div class="wrap"><section class="project" id="block-jam" aria-labelledby="block-title">
+      <div class="duo-layout"><div class="duo-copy"><h2 id="block-title">Block Jam 3D</h2><p>Colour you can almost touch.</p><div class="game-stat"><strong>10M+</strong><span>Android downloads, worldwide</span></div></div><div class="duo-gallery">
+        <figure><button class="film" data-film="block-rescue" aria-label="Watch Block Jam 3D, A little character"><img src="assets/block-rescue.jpg" alt="Colourful Block Jam 3D puzzle characters in a rescue-themed creative" loading="lazy" width="720" height="1280"><video data-preview="assets/block-rescue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">A little character<small>3D puzzle campaign</small></figcaption></figure>
+        <figure><button class="film" data-film="block-colour" aria-label="Watch Block Jam 3D, Pure satisfaction"><img src="assets/block-colour.jpg" alt="Brightly coloured Block Jam characters arranged in a satisfying matching puzzle" loading="lazy" width="720" height="1280"><video data-preview="assets/block-colour.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">Pure satisfaction<small>Colour &amp; material</small></figcaption></figure>
+      </div></div>
+    </section></div></div>
+    <div class="hole"><div class="wrap"><section class="project" id="hole" aria-labelledby="hole-title"><div class="duo-layout">
+      <div class="duo-gallery"><figure><button class="film" data-film="hole-new" aria-label="Watch Hole.io, Think bigger"><img src="assets/hole-new.jpg" alt="A huge tower and a train collapsing into a giant green hole in a detailed 3D city" loading="lazy" width="720" height="1280"><video data-preview="assets/hole-new.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">Think bigger<small>Recent campaign</small></figcaption></figure><figure><button class="film" data-film="hole-world" aria-label="Watch Hole.io, A different kind of city break"><img src="assets/hole-world.jpg" alt="A cinematic nighttime Hole.io city filled with colourful lights and a giant orange hole" loading="lazy" width="720" height="1280"><video data-preview="assets/hole-world.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><span class="film-play"><img class="icon" src="assets/icons/play.svg" alt=""></span></button><figcaption class="film-caption">A city with personality<small>Seasonal worldbuilding</small></figcaption></figure></div>
+      <div class="duo-copy"><h2 id="hole-title">Hole.io</h2><p>One little hole.<br>An appetite for spectacle.</p><div class="game-stat"><strong>100M+</strong><span>Android downloads, worldwide</span></div></div>
+    </div></section></div></div>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div><h2 id="about-title">Charles André</h2><div class="portrait-frame"><img class="about-portrait" src="assets/charles-andre-portrait.png" alt="Portrait of Charles André" width="512" height="512" loading="lazy" decoding="async"></div><div class="experience-facts"><p><strong>10 years</strong> in motion design</p><p><strong>5 years</strong> at Voodoo</p></div></div>
+      <div><p class="about-main">I make ads that bring people into games.</p><p class="about-detail">I've spent ten years in motion design, including five at Voodoo, working across more than 30 mobile games. Mob Control, Block Jam 3D and Hole.io are three flagship projects from that wider portfolio.</p><p class="about-detail">I develop the creative approach and stay involved in making the ads, whether that means recording 3D gameplay or building a new AI production workflow. Test results help me decide which ideas deserve another iteration. As Marketing Artist Chapter Lead, I also mentor artists and help new teammates get started.</p><p class="about-detail">Before Voodoo, I worked in art direction and motion design at Auditoire and Parkours. My freelance work included social content and video production for clients such as Go Sport, Shine and Kronenbourg. A master's in marketing underpins how I think about audiences and acquisition.</p><dl class="cv-skills"><div><dt>Approach</dt><dd>Turn performance data into creative ideas worth testing.</dd></div><div><dt>Production</dt><dd>Stay hands-on, from gameplay capture to the final ad.</dd></div><div><dt>AI</dt><dd>Build workflows that open up new creative possibilities.</dd></div></dl></div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title"><div class="wrap"><h2 id="contact-title">Let's make<br>the next thing worth playing.</h2><div class="contact-bottom"><a class="contact-button" href="contact.html"><img class="icon" src="assets/icons/mail.svg" alt="">Start a conversation</a></div></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><p>© 2026 Charles André</p><p><a href="#top">Back to top</a></p></div></footer>
+  <dialog id="player" aria-labelledby="player-title"><div class="dialog-head"><h2 class="dialog-title" id="player-title">Selected work</h2><div class="dialog-actions"><button class="icon-button" id="previous" aria-label="Previous film" title="Previous film"><img class="icon light" src="assets/icons/chevron-left.svg" alt=""></button><button class="icon-button" id="next" aria-label="Next film" title="Next film"><img class="icon light" src="assets/icons/chevron-right.svg" alt=""></button><button class="icon-button" id="close-player" aria-label="Close film" title="Close film"><img class="icon light" src="assets/icons/x.svg" alt=""></button></div></div><video class="dialog-video" id="player-video" controls playsinline preload="none"></video><p class="dialog-credit" id="player-credit" hidden></p></dialog>
+  <p class="status-toast" id="status" role="status" aria-live="polite"></p>
+  <script>
+    const films={
+      'reel':{title:'Selected work / Mob Control · Block Jam 3D · Hole.io',file:'showreel',credit:'24-second silent reel · Selected Voodoo team productions. Individual credits in Sources & credits.'},
+      'mob-spectacle':{title:'Mob Control / Crowd spectacle',credit:'HD campaign · Voodoo team production · VGP author: Alina Volkova · Excerpt from CREA17344.'},
+      'mob-boss':{title:'Mob Control / Bigger than gameplay',credit:'HD campaign · Voodoo team production · VGP author: Alina Volkova · Excerpt from CREA17248.'},
+      'mob-japan':{title:'Mob Control / A world worth entering',credit:'HD campaign · Voodoo team production · VGP author: Dmitriy Leosh · Excerpt from CREA17232.'},
+      'block-rescue':{title:'Block Jam 3D / A little character',credit:'VGP author: Charles André · Excerpt from AQ02 · Voodoo.'},
+      'block-colour':{title:'Block Jam 3D / Pure satisfaction',credit:'VGP author: Charles André · Excerpt from AP84 · Voodoo.'},
+      'hole-new':{title:'Hole.io / Think bigger',credit:'Recent Voodoo team campaign · Excerpt from CREA9677. See Sources & credits for attribution.'},
+      'hole-world':{title:'Hole.io / A city with personality',credit:'Recent Voodoo team campaign · Excerpt from CREA9666. See Sources & credits for attribution.'}
+    };
+    const dialog=document.querySelector('#player'), player=document.querySelector('#player-video'), hero=document.querySelector('#hero-video'), motion=document.querySelector('#motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)'), order=Object.keys(films);
+    let active='reel', lastTrigger=null, manuallyPaused=false;
+    function setMotionLabel(){if(!motion)return;const paused=hero.paused;motion.setAttribute('aria-label',paused?'Play background video':'Pause background video');motion.title=motion.getAttribute('aria-label');motion.querySelector('img').src='assets/icons/'+(paused?'play':'pause')+'.svg'}
+    hero.addEventListener('play',setMotionLabel);hero.addEventListener('pause',setMotionLabel);
+    if(reduced.matches){hero.pause();manuallyPaused=true}setMotionLabel();
+    function loadFilm(key){active=key;const film=films[key];player.pause();player.src='assets/'+(film.file||key)+'.mp4?v=full-20261203';player.poster='assets/'+(key==='reel'?'hero':key)+'.jpg';document.querySelector('#player-title').textContent=film.title;document.querySelector('#player-credit').textContent=film.credit;document.querySelector('#status').textContent='';player.play().catch(()=>{});}
+    document.addEventListener('click',event=>{const button=event.target.closest('[data-film]');if(!button)return;lastTrigger=button;hero.pause();document.querySelectorAll('.film video').forEach(v=>v.pause());dialog.showModal();document.body.classList.add('locked');loadFilm(button.dataset.film)});
+    function step(direction){const i=order.indexOf(active);loadFilm(order[(i+direction+order.length)%order.length])}
+    document.querySelector('#previous').addEventListener('click',()=>step(-1));document.querySelector('#next').addEventListener('click',()=>step(1));document.querySelector('#close-player').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+    dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load();document.body.classList.remove('locked');lastTrigger?.focus();if(!manuallyPaused&&!reduced.matches)hero.play().catch(()=>{})});
+    dialog.addEventListener('keydown',e=>{if(e.target===player)return;if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+    player.addEventListener('error',()=>{document.querySelector('#player-credit').textContent='This film could not be loaded. Please try another selection.'});
+    const hover=matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelectorAll('.film').forEach(button=>{const video=button.querySelector('video');button.addEventListener('pointerenter',()=>{if(!hover.matches||reduced.matches||dialog.open)return;if(!video.src)video.src=video.dataset.preview;video.play().then(()=>button.classList.add('is-playing')).catch(()=>{})});button.addEventListener('pointerleave',()=>{video.pause();button.classList.remove('is-playing')})});
+    const menu=document.querySelector('#menu'),nav=document.querySelector('#navigation');menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){hero.pause();document.querySelectorAll('.film video').forEach(v=>v.pause())}else if(!manuallyPaused&&!dialog.open&&!reduced.matches)hero.play().catch(()=>{})});
+    reduced.addEventListener('change',()=>{if(reduced.matches){hero.pause();document.querySelectorAll('.film video').forEach(v=>v.pause())}});
+  </script>
+  <script src="assets/gallery.js?v=20261203-full"></script>
+  <script src="assets/growth.js?v=20261203-full"></script>
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="assets/cannon-model.js"></script>
+  <script defer src="assets/game-objects.js"></script>
+  <script defer src="assets/cannon-viewer.js"></script>
+</body>
+</html>
