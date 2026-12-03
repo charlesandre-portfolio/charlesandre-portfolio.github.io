@@ -22,11 +22,11 @@
       const source=window.MOC_CANNON_MODEL;
       const material=new T.MeshPhysicalMaterial({map:texture(source.textures.diffuse,true),normalMap:texture(source.textures.normal),normalScale:new T.Vector2(.45,.45),metalnessMap:texture(source.textures.metal),metalness:.8,roughness:.28,clearcoat:.6,clearcoatRoughness:.16,envMapIntensity:1.35});
       const cannon=new T.Group();for(const part of source.meshes){const mesh=new T.Mesh(geometry(part),material);mesh.rotation.x=-Math.PI/2;cannon.add(mesh)}
-      place(cannon,0,-.15,0,.65,.13,0);
+      place(cannon,0,-.15,0,.95,.13,0);
     }else if(kind==='block'){
-      place(make('blockie','#f3c920'),0,0,0,.75,.12,0);
+      place(make('blockie','#f3c920'),0,0,0,.95,.12,0);
     }else{
-      const taxi=place(make('taxi'),0,0,0,.85,.11,.4);taxi.rotation.z=-.16;
+      const taxi=place(make('taxi'),0,0,0,1.45,.11,.4);taxi.rotation.z=-.16;
     }
     let visible=false,frame=0,last=0,elapsed=0;
     const render=()=>renderer.render(scene,camera);
@@ -35,7 +35,7 @@
     manager.onLoad=complete;
     function resize(){const rect=host.getBoundingClientRect();renderer.setSize(rect.width,rect.height,false);camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();render()}
     new ResizeObserver(resize).observe(host);
-    function tick(time){frame=0;if(!visible||document.hidden||!ready||failed)return;const dt=Math.min((time-(last||time))/1000,.05);last=time;if(!reduce.matches)elapsed+=dt;for(const actor of actors){actor.object.rotation.y=actor.angle+elapsed*actor.speed;actor.object.position.y=actor.y+(reduce.matches?0:Math.sin(elapsed*.8+actor.phase)*.2)}render();if(!reduce.matches)frame=requestAnimationFrame(tick)}
+    function tick(time){frame=0;if(!visible||document.hidden||!ready||failed)return;const dt=Math.min((time-(last||time))/1000,.05);last=time;if(!reduce.matches)elapsed+=dt;const anchor=host.closest('.mob-role-copy,.duo-copy').getBoundingClientRect();const travel=innerWidth<=760?28:75;const parallax=reduce.matches?0:Math.max(-travel,Math.min(travel,(innerHeight*.45-anchor.top)*.2));host.style.transform=`translate3d(0,${parallax}px,0)`;for(const actor of actors){actor.object.rotation.y=actor.angle+elapsed*actor.speed;actor.object.position.y=actor.y+(reduce.matches?0:Math.sin(elapsed*.8+actor.phase)*.2)}render();if(!reduce.matches)frame=requestAnimationFrame(tick)}
     function resume(){if(!frame&&visible&&!document.hidden&&ready)frame=requestAnimationFrame(tick)}
     new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;last=0;if(visible)resume();else{cancelAnimationFrame(frame);frame=0}},{rootMargin:'60px'}).observe(host);
     document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden){cancelAnimationFrame(frame);frame=0}else resume()});reduce.addEventListener('change',()=>{cancelAnimationFrame(frame);frame=0;resume()});
