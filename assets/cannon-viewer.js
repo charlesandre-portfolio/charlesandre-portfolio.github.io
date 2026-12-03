@@ -25,6 +25,8 @@
       place(cannon,0,-.15,0,.95,.13,0);
     }else if(kind==='block'){
       place(make('blockie','#f3c920'),0,0,0,.95,.12,0);
+      place(make('blockie','#1ea5e8'),-1.25,.4,-1.2,.58,-.06,-.45);
+      place(make('blockie','#ed579e'),1.25,.2,-1.15,.58,.07,.5);
     }else{
       const taxi=place(make('taxi'),0,0,0,1.45,.11,.4);taxi.rotation.z=-.16;
     }
